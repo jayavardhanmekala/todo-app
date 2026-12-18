@@ -17,24 +17,24 @@ li{background:white;margin:5px auto;padding:10px;width:320px;list-style:none}
 <button class="tab" onclick="showTab('notes')">Notes</button>
 
 <div id="todo">
-<h2>Todo / Sarulu</h2>
+<h2>To-do List</h2>
 <input id="task" placeholder="Enter task">
 <button onclick="addItem('tasks','task')">Add</button>
 <ul id="tasksList"></ul>
 </div>
 
 <div id="money" style="display:none">
-<h2>Money Baki</h2>
-<input id="person" placeholder="Peru">
-<input id="amount" type="number" placeholder="Entha">
+<h2>Money Tracker</h2>
+<input id="person" placeholder="Name">
+<input id="amount" type="number" placeholder="Amount">
 <button onclick="addMoney()">Add</button>
 <ul id="moneyList"></ul>
 <h3 id="total"></h3>
 </div>
 
 <div id="notes" style="display:none">
-<h2>Notes / Numbers</h2>
-<input id="note" placeholder="Note type cheyyi">
+<h2>Notes</h2>
+<input id="note" placeholder="Enter Note">
 <button onclick="addItem('notes','note')">Add</button>
 <ul id="notesList"></ul>
 </div>
@@ -57,7 +57,7 @@ data[k].forEach((v,i)=>{ul.innerHTML+=`<li>${v} <button onclick="del('${k}',${i}
 });
 let ul=document.getElementById("moneyList");ul.innerHTML="";let total=0;
 data.money.forEach((m,i)=>{total+=m.amount;ul.innerHTML+=`<li>${m.person} - Rs.${m.amount} <button onclick="del('money',${i})">Delete</button></li>`;});
-document.getElementById("total").innerText="Total Ravalasindhi: Rs."+total;
+document.getElementById("total").innerText="Total Amount to Receive: Rs."+total;
 save();
 }
 function addItem(k,id){
