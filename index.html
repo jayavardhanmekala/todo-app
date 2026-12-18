@@ -1,43 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My To-Do App</title>
+<title>My Todo, Money & Notes App</title>
 <style>
-body{font-family:Arial;text-align:center;margin-top:50px;background:#f4f4f4}
-input{padding:10px;width:250px}
-button{padding:10px;background:green;color:white;border:none;cursor:pointer}
-li{background:white;margin:5px auto;padding:10px;width:300px;list-style:none}
+body{font-family:Arial;text-align:center;margin-top:30px;background:#f4f4f4}
+input{padding:10px;margin:5px}
+button{padding:10px;background:green;color:white;border:none;cursor:pointer;margin:5px}
+li{background:white;margin:5px auto;padding:10px;width:320px;list-style:none}
+.tab{background:#333}
 </style>
 </head>
 <body>
-<h1>My To-Do App</h1>
+<h1>My App</h1>
+<button class="tab" onclick="showTab('todo')">Todo</button>
+<button class="tab" onclick="showTab('money')">Money</button>
+<button class="tab" onclick="showTab('notes')">Notes</button>
+
+<div id="todo">
+<h2>Todo / Sarulu</h2>
 <input id="task" placeholder="Enter task">
-<button onclick="addTask()">Add</button>
-<ul id="list"></ul>
+<button onclick="addItem('tasks','task')">Add</button>
+<ul id="tasksList"></ul>
+</div>
+
+<div id="money" style="display:none">
+<h2>Money Baki</h2>
+<input id="person" placeholder="Peru">
+<input id="amount" type="number" placeholder="Entha">
+<button onclick="addMoney()">Add</button>
+<ul id="moneyList"></ul>
+<h3 id="total"></h3>
+</div>
+
+<div id="notes" style="display:none">
+<h2>Notes / Numbers</h2>
+<input id="note" placeholder="Note type cheyyi">
+<button onclick="addItem('notes','note')">Add</button>
+<ul id="notesList"></ul>
+</div>
 
 <script>
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-function show(){
-  let list = document.getElementById("list");
-  list.innerHTML = "";
-  tasks.forEach((t,i)=>{
-    list.innerHTML += `<li>${t} <button onclick="deleteTask(${i})">Delete</button></li>`;
-  });
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+let data={
+tasks:JSON.parse(localStorage.getItem("tasks"))||[],
+notes:JSON.parse(localStorage.getItem("notes"))||[],
+money:JSON.parse(localStorage.getItem("money"))||[]
+};
+function save(){for(let k in data)localStorage.setItem(k,JSON.stringify(data[k]));}
+function showTab(id){
+["todo","money","notes"].forEach(t=>document.getElementById(t).style.display="none");
+document.getElementById(id).style.display="block";
 }
-function addTask(){
-  let task = document.getElementById("task").value;
-  if(task=="") return;
-  tasks.push(task);
-  document.getElementById("task").value="";
-  show();
+function render(){
+["tasks","notes"].forEach(k=>{
+let ul=document.getElementById(k+"List");ul.innerHTML="";
+data[k].forEach((v,i)=>{ul.innerHTML+=`<li>${v} <button onclick="del('${k}',${i})">Delete</button></li>`;});
+});
+let ul=document.getElementById("moneyList");ul.innerHTML="";let total=0;
+data.money.forEach((m,i)=>{total+=m.amount;ul.innerHTML+=`<li>${m.person} - Rs.${m.amount} <button onclick="del('money',${i})">Delete</button></li>`;});
+document.getElementById("total").innerText="Total Ravalasindhi: Rs."+total;
+save();
 }
-function deleteTask(i){
-  tasks.splice(i,1);
-  show();
+function addItem(k,id){
+let v=document.getElementById(id).value;if(v=="")return;
+data[k].push(v);document.getElementById(id).value="";render();
 }
-show();
+function addMoney(){
+let p=document.getElementById("person").value;
+let a=Number(document.getElementById("amount").value);
+if(p==""||a==0)return;
+data.money.push({person:p,amount:a});
+document.getElementById("person").value="";
+document.getElementById("amount").value="";render();
+}
+function del(k,i){data[k].splice(i,1);render();}
+render();
 </script>
 </body>
 </html>
